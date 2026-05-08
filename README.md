@@ -1,2 +1,0 @@
-# thunderfox
-Thuder Fox Website
