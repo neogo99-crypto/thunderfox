@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทริปท่องเที่ยว จ.กาญจนบุรี - Sita Tara Healing Trip</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        earth: {
+                            100: '#fdfbf7',
+                            200: '#f4efe6',
+                            700: '#8c6d46',
+                            800: '#5c462b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            background-color: #f4efe6;
+            color: #2d3748;
+        }
+
+        .gradient-banner {
+            background: linear-gradient(135deg, #14532d 0%, #15803d 50%, #22c55e 100%);
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        /* Styles specifically tailored for clean PDF exports via window.print() */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .page-container {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            .print-border {
+                border: 1px solid #e2e8f0 !important;
+            }
+            a {
+                text-decoration: none !important;
+                color: inherit !important;
+            }
+        }
+    </style>
+</head>
+<body class="py-6 px-3 md:px-8 print:py-0 print:px-0">
+
+    <!-- Action Bar (Hidden during Print) -->
+    <div class="max-w-5xl mx-auto mb-4 flex flex-col sm:flex-row justify-between items-center gap-3 no-print">
+        <div class="flex items-center space-x-2 text-forest-900 font-semibold">
+            <i class="fa-solid fa-compass text-2xl text-forest-700"></i>
+            <span class="text-lg">Kanchanaburi Exclusive Travel Itinerary</span>
+        </div>
+        <div class="flex items-center space-x-3">
+            <a href="https://maps.app.goo.gl/tBSChQtTcah62aQw9" target="_blank" rel="noopener noreferrer" 
+               class="bg-white hover:bg-forest-50 text-forest-800 border border-forest-600 font-medium px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition duration-200 flex items-center space-x-2 text-sm">
+                <i class="fa-solid fa-map-location-dot text-forest-600"></i>
+                <span>แผนที่เส้นทางรวม</span>
+            </a>
+            <button onclick="window.print()" class="bg-forest-700 hover:bg-forest-800 text-white font-medium px-5 py-2.5 rounded-xl shadow-lg hover:shadow-xl transition duration-200 flex items-center space-x-2 text-sm">
+                <i class="fa-solid fa-print"></i>
+                <span>บันทึก / พิมพ์เป็น PDF</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl overflow-hidden card-shadow print-border page-container">
+
+        <!-- Hero Header -->
+        <div class="gradient-banner text-white p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10">
+                <i class="fa-solid fa-mountain-sun text-[240px]"></i>
+            </div>
+            
+            <div class="relative z-10">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                    <span class="bg-white/20 backdrop-blur-md text-white text-xs md:text-sm font-medium px-4 py-1.5 rounded-full border border-white/30 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-days"></i> 5 - 6 กันยายน 2026 (2 วัน 1 คืน)
+                    </span>
+                    <a href="https://maps.app.goo.gl/tBSChQtTcah62aQw9" target="_blank" rel="noopener noreferrer" 
+                       class="bg-yellow-400 hover:bg-yellow-300 text-forest-900 font-bold text-xs md:text-sm px-4 py-1.5 rounded-full shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-route"></i> ดูเส้นทาง GPS บน Google Maps
+                    </a>
+                </div>
+
+                <!-- Trip Title / Slogan -->
+                <h1 class="text-2xl md:text-4xl font-extrabold leading-tight tracking-tight mb-3">
+                    เปิดวาร์ปความสุข สัมผัสธรรมชาติเมืองกาญจน์
+                </h1>
+                <p class="text-forest-100 text-base md:text-xl font-light max-w-2xl">
+                    ทริปฮีลใจสายธรรมชาติ สู่ดินแดนทองผาภูมิ พักผ่อนสุดชิล ณ Sita Tara
+                </p>
+
+                <!-- Key Info Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 pt-6 border-t border-white/20 text-xs md:text-sm">
+                    <a href="https://maps.google.com/?cid=18005857847952533184" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm p-3 rounded-xl transition group">
+                        <span class="block text-forest-200 text-xs">ที่พักหลัก <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70 group-hover:opacity-100"></i></span>
+                        <span class="font-semibold text-white">Sita Tara (ทองผาภูมิ)</span>
+                    </a>
+                    <div class="bg-white/10 backdrop-blur-sm p-3 rounded-xl">
+                        <span class="block text-forest-200 text-xs">เวลานัดหมาย</span>
+                        <span class="font-semibold text-white">04:30 น. (จุดแรก)</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-3 rounded-xl">
+                        <span class="block text-forest-200 text-xs">เป้าหมายถึงเมืองกาญจน์</span>
+                        <span class="font-semibold text-white">10:00 น.</span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/tBSChQtTcah62aQw9" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm p-3 rounded-xl transition group">
+                        <span class="block text-forest-200 text-xs">เส้นทางเดินทาง <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70 group-hover:opacity-100"></i></span>
+                        <span class="font-semibold text-white">3 จุดรับสมาชิก</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Route & Pickup Schedule Overview -->
+        <div class="p-6 md:p-8 bg-earth-100 border-b border-gray-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+                <h2 class="text-lg md:text-xl font-bold text-forest-900 flex items-center gap-2">
+                    <i class="fa-solid fa-route text-forest-600"></i>
+                    เส้นทางและจุดรับสมาชิก (Pickup Timeline)
+                </h2>
+                <a href="https://maps.app.goo.gl/tBSChQtTcah62aQw9" target="_blank" rel="noopener noreferrer" 
+                   class="text-xs text-forest-700 hover:text-forest-900 font-semibold underline flex items-center gap-1">
+                    <i class="fa-solid fa-map-pin"></i> เปิดพิกัดเส้นทางบน Google Maps
+                </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Point 1 -->
+                <a href="https://maps.app.goo.gl/tBSChQtTcah62aQw9" target="_blank" rel="noopener noreferrer"
+                   class="bg-white p-4 rounded-2xl border border-earth-200 flex items-start space-x-3 shadow-sm hover:border-forest-500 hover:shadow-md active:bg-forest-50 transition cursor-pointer group">
+                    <div class="bg-forest-100 group-hover:bg-forest-600 group-hover:text-white text-forest-800 w-10 h-10 rounded-full flex items-center justify-center font-bold shrink-0 transition">
+                        1
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold text-forest-600 uppercase tracking-wider block">จุดที่ 1 • 04:30 น.</span>
+                            <i class="fa-solid fa-location-dot text-xs text-forest-500 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 group-hover:text-forest-700 transition">มายกรีน (My Green)</h3>
+                        <p class="text-xs text-gray-500 mt-1">เริ่มต้นเดินทาง รวมตัวสมาชิกจุดแรก</p>
+                    </div>
+                </a>
+                <!-- Point 2 -->
+                <a href="https://maps.app.goo.gl/tBSChQtTcah62aQw9" target="_blank" rel="noopener noreferrer"
+                   class="bg-white p-4 rounded-2xl border border-earth-200 flex items-start space-x-3 shadow-sm hover:border-forest-500 hover:shadow-md active:bg-forest-50 transition cursor-pointer group">
+                    <div class="bg-forest-100 group-hover:bg-forest-600 group-hover:text-white text-forest-800 w-10 h-10 rounded-full flex items-center justify-center font-bold shrink-0 transition">
+                        2
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold text-forest-600 uppercase tracking-wider block">จุดที่ 2 • 05:00 น.</span>
+                            <i class="fa-solid fa-location-dot text-xs text-forest-500 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 group-hover:text-forest-700 transition">บ้านเกาะดอน</h3>
+                        <p class="text-xs text-gray-500 mt-1">รับสมาชิกคนที่สอง และเดินทางต่อ</p>
+                    </div>
+                </a>
+                <!-- Point 3 -->
+                <a href="https://maps.app.goo.gl/tBSChQtTcah62aQw9" target="_blank" rel="noopener noreferrer"
+                   class="bg-white p-4 rounded-2xl border border-earth-200 flex items-start space-x-3 shadow-sm hover:border-forest-500 hover:shadow-md active:bg-forest-50 transition cursor-pointer group">
+                    <div class="bg-forest-100 group-hover:bg-forest-600 group-hover:text-white text-forest-800 w-10 h-10 rounded-full flex items-center justify-center font-bold shrink-0 transition">
+                        3
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold text-forest-600 uppercase tracking-wider block">จุดที่ 3 • 05:40 น.</span>
+                            <i class="fa-solid fa-location-dot text-xs text-forest-500 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 group-hover:text-forest-700 transition">พฤกษาวิลล์ 27 มีนบุรี</h3>
+                        <p class="text-xs text-gray-500 mt-1">รับสมาชิกครบ มุ่งหน้าสู่กาญจนบุรี</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Itinerary Content -->
+        <div class="p-6 md:p-8 space-y-10">
+
+            <!-- DAY 1 SCHEDULE -->
+            <section>
+                <div class="flex items-center justify-between border-b-2 border-forest-600 pb-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-forest-800 text-white font-bold px-4 py-1.5 rounded-xl text-sm">DAY 1</span>
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">วันเสาร์ที่ 5 กันยายน 2026</h2>
+                    </div>
+                    <span class="text-xs md:text-sm text-forest-700 font-medium">มุ่งสู่เมืองกาญจน์ • เช็คอิน Sita Tara</span>
+                </div>
+
+                <!-- Day 1 Timeline Cards -->
+                <div class="space-y-4">
+                    
+                    <!-- Item 1: Morning Pickup -->
+                    <a href="https://maps.app.goo.gl/tBSChQtTcah62aQw9" target="_blank" rel="noopener noreferrer" 
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">04:30 - 05:40</span>
+                            <span class="text-xs text-gray-400">เริ่มต้นเดินทาง</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">จุดรับสมาชิก</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">ออกเดินทาง & แวะรับสมาชิก 3 จุดตามแผนที่</h3>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-map-location-dot text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                04:30 น. ออกจากมายกรีน ➔ 05:00 น. รับเพื่อนบ้านเกาะดอน ➔ 05:40 น. รับเพื่อนพฤกษาวิลล์ 27 มีนบุรี ออกเดินทางมุ่งหน้าทิศตะวันตก
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Item 2: Starbucks / Breakfast Stop -->
+                    <a href="https://maps.google.com/?cid=1810256423425423049" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">07:00 - 08:00</span>
+                            <span class="text-xs text-gray-400">พักรถ & อาหารเช้า</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded">จุดแวะพักแนะนำ</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">Starbucks Drive Thru (สาขา Porto Go / The Mood นครชัยศรี)</h3>
+                                    <span class="text-xs bg-yellow-100 text-yellow-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                        <i class="fa-solid fa-star text-yellow-500"></i> 4.6 (1,800+ รีวิว)
+                                    </span>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-location-dot text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                แวะพักยืดเส้นยืดสาย จิบกาแฟคุณภาพระดับพรีเมียม พร้อมรับประทานอาหารเช้าแบบเบาๆ (เบเกอรี่/แซนด์วิช) บรรยากาศร้านกว้างขวาง สบาย สะอาด ตอบโจทย์การเดินทางยามเช้า
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Item 3: Arrival & Maple Gardens -->
+                    <a href="https://maps.google.com/?cid=7543006533698672306" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">10:00 - 11:30</span>
+                            <span class="text-xs text-gray-400">จุดท่องเที่ยว 1</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">จุดเช็คอินติดเส้นทางหลัก</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">Maple Gardens - สวนเมเปิ้ล (กาญจนบุรี)</h3>
+                                    <span class="text-xs bg-yellow-100 text-yellow-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                        <i class="fa-solid fa-star text-yellow-500"></i> 4.4 (2,000+ รีวิว)
+                                    </span>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-camera text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                เดินทางถึงกาญจนบุรี แวะสวนดอกไม้นานาพรรณและสวนผลไม้บรรยากาศดีริมทางหลวง 323 ถ่ายรูปเช็คอินกับทุ่งดอกไม้สีสันสดใสโดยไม่ต้องขับรถไมล์อ้อม สะดวกและอยู่ติดเส้นทางมุ่งหน้าสู่ที่พัก
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Item 4: Lunch at Keeree Mantra -->
+                    <a href="https://maps.google.com/?cid=13432114614149324502" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-forest-50 border border-forest-200 shadow-sm hover:border-forest-500 hover:shadow-md active:bg-forest-100 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-800 font-bold text-lg">12:00 - 13:30</span>
+                            <span class="text-xs text-forest-600 font-medium">อาหารเที่ยง</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-red-500 text-white text-xs font-semibold px-2.5 py-0.5 rounded">Must Visit 2026</span>
+                                    <h3 class="font-bold text-gray-900 text-base group-hover:text-forest-800 transition">รับประทานอาหารเที่ยง ณ ร้าน คีรีมันตรา (Keeree Mantra)</h3>
+                                    <span class="text-xs bg-yellow-100 text-yellow-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                        <i class="fa-solid fa-star text-yellow-500"></i> 4.8 (6,200+ รีวิว)
+                                    </span>
+                                </div>
+                                <span class="text-xs text-forest-800 font-bold group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-utensils text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-700">
+                                ร้านอาหารและคาเฟ่ระดับท็อปของเมืองกาญจน์ โอบล้อมด้วยความเขียวขจีของทุ่งหญ้าและทิวเขา ลิ้มลองอาหารไทยพื้นบ้านรสจัดจ้าน เช่น ต้มยำปลาคัง ผัดเผ็ดหมูป่า และแกงป่าเมืองกาญจน์
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Item 5: Travel to Sita Tara & Check-in -->
+                    <a href="https://maps.google.com/?cid=18005857847952533184" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">13:30 - 16:00</span>
+                            <span class="text-xs text-gray-400">เดินทางสู่ทองผาภูมิ</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded">เข้าเช็คอิน</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">เช็คอินเข้าที่พัก บ้านพัก Sita Tara (ศิตา ธารา)</h3>
+                                    <span class="text-xs bg-yellow-100 text-yellow-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                        <i class="fa-solid fa-star text-yellow-500"></i> 4.7 รีวิว
+                                    </span>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-house text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                ขับรถชมวิวทิวทัศน์ธรรมชาติตามเส้นทางมุ่งสู่อำเภอทองผาภูมิ เช็คอินเข้าบ้านพัก Sita Tara สัมผัสอากาศบริสุทธิ์และบรรยากาศอันเงียบสงบ เป็นส่วนตัว
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Item 6: Evening Scenic Viewpoint -->
+                    <a href="https://maps.google.com/?cid=15385446690953313238" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">16:30 - 18:00</span>
+                            <span class="text-xs text-gray-400">เช็คอินใกล้ที่พัก</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-teal-100 text-teal-800 text-xs font-semibold px-2.5 py-0.5 rounded">วิวสวยห้ามพลาด</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">จุดชมวิวเนินเขาเตียน & สันเขื่อนวชิราลงกรณ</h3>
+                                    <span class="text-xs bg-yellow-100 text-yellow-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                        <i class="fa-solid fa-star text-yellow-500"></i> 4.9 รีวิว
+                                    </span>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-mountain text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                เดินทางจากที่พักเพียง 18-19 กม. ชมแสงพระอาทิตย์ยามเย็นและวิวทิวทัศน์มุมสูงอันงดงามของอ่างเก็บน้ำเขื่อนวชิราลงกรณและทิวเขาสลับซับซ้อน ณ <strong>เนินเขาเตียน</strong> สูดอากาศบริสุทธิ์เต็มปอด
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Item 7: Dinner -->
+                    <a href="https://maps.google.com/?cid=18005857847952533184" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">18:30 น. เป็นต้นไป</span>
+                            <span class="text-xs text-gray-400">อาหารเย็น</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="bg-orange-100 text-orange-800 text-xs font-semibold px-2.5 py-0.5 rounded">พักผ่อนยามค่ำคืน</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">รับประทานอาหารเย็น & สังสรรค์ตามอัธยาศัย</h3>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-moon text-forest-600"></i> แตะเปิดแผนที่ Sita Tara ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                ทานอาหารเย็นท่ามกลางบรรยากาศป่าเขาอันอบอุ่น ณ ที่พัก Sita Tara หรือร้านอาหารท้องถิ่นบรรยากาศดีใกล้เคียง พักผ่อนชาร์จแบตชีวิตอย่างเต็มที่
+                            </p>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- DAY 2 SCHEDULE -->
+            <section class="page-break pt-4">
+                <div class="flex items-center justify-between border-b-2 border-forest-600 pb-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-forest-800 text-white font-bold px-4 py-1.5 rounded-xl text-sm">DAY 2</span>
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">วันอาทิตย์ที่ 6 กันยายน 2026</h2>
+                    </div>
+                    <span class="text-xs md:text-sm text-forest-700 font-medium">สัมผัสธรรมชาติ • คาเฟ่เก๋ • ส่งกลับสวัสดิภาพ</span>
+                </div>
+
+                <div class="space-y-4">
+
+                    <!-- Item 1: Breakfast & Checkout -->
+                    <a href="https://maps.google.com/?cid=18005857847952533184" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">07:30 - 09:00</span>
+                            <span class="text-xs text-gray-400">อาหารเช้า</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded">เติมพลังเช้า</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">รับประทานอาหารเช้า ณ Sita Tara & เช็คเอาต์</h3>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-mug-hot text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                อิ่มอร่อยกับมื้อเช้าท่ามกลางสายหมอกบางๆ และธรรมชาติที่สดชื่น ถ่ายรูปเก็บความประทับใจบริเวณที่พักก่อนเช็คเอาต์เดินทางต่อ
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Item 2: Waterfall Attraction -->
+                    <a href="https://maps.google.com/?cid=5022788322926035791" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">09:30 - 11:00</span>
+                            <span class="text-xs text-gray-400">ท่องเที่ยวธรรมชาติ</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">แลนด์มาร์กใกล้ที่พัก</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">ท่องเที่ยว น้ำตกเกริงกระเวีย (Kreng Krawia Waterfall)</h3>
+                                    <span class="text-xs bg-yellow-100 text-yellow-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                        <i class="fa-solid fa-star text-yellow-500"></i> 4.4 (2,100+ รีวิว)
+                                    </span>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-waterfall text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                ระยะทางเพียง 24 กม. จาก Sita Tara สัมผัสความชุ่มฉ่ำของ <strong>น้ำตกเกริงกระเวีย</strong> น้ำตกขนาดเล็กน่ารัก เข้าถึงสะดวก ติดริมถนนสายหลัก ร่มรื่นด้วยต้นไม้น้อยใหญ่
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Item 3: Hot Spring Stop -->
+                    <a href="https://maps.google.com/?cid=343882385624216688" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">11:15 - 12:30</span>
+                            <span class="text-xs text-gray-400">ผ่อนคลายความล้า</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-teal-100 text-teal-800 text-xs font-semibold px-2.5 py-0.5 rounded">น้ำพุร้อนธรรมชาติริมสาย 323</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">พุน้ำร้อนหินดาด (Hin Dat Hot Spring)</h3>
+                                    <span class="text-xs bg-yellow-100 text-yellow-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                        <i class="fa-solid fa-star text-yellow-500"></i> 4.6 (4,000+ รีวิว)
+                                    </span>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-hot-tub-person text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                แวะพักแช่เท้าผ่อนคลายความเมื่อยล้า ณ <strong>พุน้ำร้อนหินดาด</strong> น้ำพุร้อนธรรมชาติบรรยากาศร่มรื่น ตั้งอยู่ติดถนนสายหลัก 323 ขาล่องกลับ สะดวกสบาย ไม่ต้องขับรถอ้อม
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Item 4: Lunch & Famous Cafe -->
+                    <a href="https://maps.google.com/?cid=7633234501079450564" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-forest-50 border border-forest-200 shadow-sm hover:border-forest-500 hover:shadow-md active:bg-forest-100 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-800 font-bold text-lg">13:00 - 14:30</span>
+                            <span class="text-xs text-forest-600 font-medium">อาหารเที่ยง & คาเฟ่</span>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-red-500 text-white text-xs font-semibold px-2.5 py-0.5 rounded">Must Visit 2026</span>
+                                    <h3 class="font-bold text-gray-900 text-base group-hover:text-forest-800 transition">อาหารเที่ยง & จิบกาแฟ ณ CHAN Nature Cafe' หรือ Mulberry Mellow</h3>
+                                </div>
+                                <span class="text-xs text-forest-800 font-bold group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-mug-hot text-forest-600"></i> แตะเปิดแผนที่ ↗
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-700">
+                                แวะพักรับประทานอาหารเที่ยงและจิบกาแฟสด ณ คาเฟ่ธรรมชาติสุดชิล ผ่อนคลายบนเบาะบีนแบ็กกลางทุ่งหญ้า ถ่ายรูปมุมสวยๆ ก่อนเดินทางมุ่งหน้ากลับกรุงเทพฯ
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-2">
+                                <span class="bg-white border border-forest-300 text-forest-900 text-xs px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-mug-hot text-forest-600"></i>
+                                    <span>CHAN nature cafe'</span>
+                                    <span class="text-yellow-700 font-bold">★ 4.5</span>
+                                </span>
+                                <span class="bg-white border border-forest-300 text-forest-900 text-xs px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-leaf text-forest-600"></i>
+                                    <span>Mulberry Mellow</span>
+                                    <span class="text-yellow-700 font-bold">★ 4.6</span>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Item 5: Drop Off Members (Reverse Order) -->
+                    <a href="https://maps.app.goo.gl/tBSChQtTcah62aQw9" target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col md:flex-row gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-forest-400 hover:shadow-md active:bg-forest-50 transition cursor-pointer group block">
+                        <div class="md:w-32 shrink-0 flex flex-col justify-center">
+                            <span class="text-forest-700 font-bold text-lg">14:30 - 18:30</span>
+                            <span class="text-xs text-gray-400">เดินทางกลับ</span>
+                        </div>
+                        <div class="flex-grow space-y-2">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-gray-100 text-gray-800 text-xs font-semibold px-2.5 py-0.5 rounded">ส่งสมาชิกลำดับ 3 ➔ 2 ➔ 1</span>
+                                    <h3 class="font-bold text-gray-800 text-base group-hover:text-forest-700 transition">เดินทางกลับกรุงเทพฯ & ส่งสมาชิกทุกท่านโดยสวัสดิภาพ</h3>
+                                </div>
+                                <span class="text-xs text-forest-700 font-medium group-hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-route text-forest-600"></i> แตะเปิดแผนที่เส้นทางกลับ ↗
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1">
+                                <div class="bg-earth-100 p-2.5 rounded-xl border border-earth-200">
+                                    <span class="font-bold text-forest-800 block">17:15 น. (จุดที่ 3)</span>
+                                    <span>พฤกษาวิลล์ 27 มีนบุรี</span>
+                                </div>
+                                <div class="bg-earth-100 p-2.5 rounded-xl border border-earth-200">
+                                    <span class="font-bold text-forest-800 block">17:55 น. (จุดที่ 2)</span>
+                                    <span>บ้านเกาะดอน</span>
+                                </div>
+                                <div class="bg-earth-100 p-2.5 rounded-xl border border-earth-200">
+                                    <span class="font-bold text-forest-800 block">18:30 น. (จุดที่ 1)</span>
+                                    <span>มายกรีน (จุดสิ้นสุด)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- DAY 2 SCHEDULE -->
+          
+            <!-- Location Guide & Distances around Sita Tara -->
+            <section class="bg-earth-100 rounded-3xl p-6 md:p-8 border border-earth-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-house-tree text-2xl text-forest-700"></i>
+                        <h3 class="text-lg font-bold text-forest-900">สรุปสถานที่ท่องเที่ยวใกล้เคียงบ้านพัก Sita Tara</h3>
+                    </div>
+                    <span class="text-xs text-gray-500">* คลิกที่การ์ดเพื่อดูแผนที่และรีวิว Google Maps</span>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-center">
+                    <!-- Point A -->
+                    <a href="https://maps.google.com/?cid=15385446690953313238" target="_blank" rel="noopener noreferrer" 
+                       class="bg-white p-3 rounded-2xl border border-earth-200 hover:border-forest-400 hover:shadow-md transition group">
+                        <i class="fa-solid fa-mountain text-forest-600 mb-1 group-hover:scale-110 transition"></i>
+                        <span class="block text-xs text-gray-500 font-medium">จุดชมวิวเนินเขาเตียน</span>
+                        <span class="font-bold text-sm text-forest-800">18 กิโลเมตร</span>
+                    </a>
+                    <!-- Point B -->
+                    <a href="https://maps.google.com/?cid=6750569962592804676" target="_blank" rel="noopener noreferrer" 
+                       class="bg-white p-3 rounded-2xl border border-earth-200 hover:border-forest-400 hover:shadow-md transition group">
+                        <i class="fa-solid fa-water text-forest-600 mb-1 group-hover:scale-110 transition"></i>
+                        <span class="block text-xs text-gray-500 font-medium">สันเขื่อนวชิราลงกรณ</span>
+                        <span class="font-bold text-sm text-forest-800">19 กิโลเมตร</span>
+                    </a>
+                    <!-- Point C -->
+                    <a href="https://maps.google.com/?cid=5022788322926035791" target="_blank" rel="noopener noreferrer" 
+                       class="bg-white p-3 rounded-2xl border border-earth-200 hover:border-forest-400 hover:shadow-md transition group">
+                        <i class="fa-solid fa-waterfall text-forest-600 mb-1 group-hover:scale-110 transition"></i>
+                        <span class="block text-xs text-gray-500 font-medium">น้ำตกเกริงกระเวีย</span>
+                        <span class="font-bold text-sm text-forest-800">24 กิโลเมตร</span>
+                    </a>
+                    <!-- Point D -->
+                    <a href="https://maps.google.com/?cid=343882385624216688" target="_blank" rel="noopener noreferrer" 
+                       class="bg-white p-3 rounded-2xl border border-earth-200 hover:border-forest-400 hover:shadow-md transition group">
+                        <i class="fa-solid fa-hot-tub-person text-forest-600 mb-1 group-hover:scale-110 transition"></i>
+                        <span class="block text-xs text-gray-500 font-medium">น้ำพุร้อนหินดาด</span>
+                        <span class="font-bold text-sm text-forest-800">31 กิโลเมตร</span>
+                    </a>
+                    <!-- Point E -->
+                    <a href="https://maps.google.com/?cid=12780314424408560421" target="_blank" rel="noopener noreferrer" 
+                       class="bg-white p-3 rounded-2xl border border-earth-200 hover:border-forest-400 hover:shadow-md transition group">
+                        <i class="fa-solid fa-tree-city text-forest-600 mb-1 group-hover:scale-110 transition"></i>
+                        <span class="block text-xs text-gray-500 font-medium">น้ำตกผาตาด</span>
+                        <span class="font-bold text-sm text-forest-800">38 กิโลเมตร</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Essential Travel Checklist & Tips -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Checklist -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check text-forest-600"></i> สิ่งที่ควรเตรียมตัวก่อนเดินทาง
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-regular fa-circle-check text-forest-600"></i> กล้องถ่ายรูป หรือสมาร์ตโฟนพร้อมแบตเตอรี่สำรอง
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-regular fa-circle-check text-forest-600"></i> สเปรย์กันยุง และยากันแมลงสำหรับป่าเขา
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-regular fa-circle-check text-forest-600"></i> เสื้อผ้าสวมสบาย และรองเท้าเดินเล่นกันลื่น
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-regular fa-circle-check text-forest-600"></i> ตรวจเช็กลมยาง น้ำมัน และสภาพรถยนต์ให้พร้อม
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tips -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> คำแนะนำพิเศษประจำทริป (Tips)
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-angle-right text-forest-600 mt-1"></i>
+                            <span>เส้นทางสู่ อ.ทองผาภูมิ เป็นถนนลาดยางเรียบ ขับง่าย แต่มีโค้งเขาเป็นช่วงๆ ควรขับขี่ด้วยความระมัดระวัง</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-angle-right text-forest-600 mt-1"></i>
+                            <span>แนะนำเติมน้ำมันให้เต็มถังจากตัวเมืองกาญจนบุรี ก่อนมุ่งหน้าเข้าเขตทองผาภูมิ</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-forest-900 text-white p-6 text-center text-xs md:text-sm">
+            <p class="font-medium">ขอให้ทุกท่านมีความสุขและประทับใจตลอดการเดินทางทริปกาญจนบุรี 2026</p>
+            <p class="text-forest-300 mt-1">วางแผนและจัดทำโดย ผู้ชำนาญการวางแผนทริปท่องเที่ยวระดับมืออาชีพ</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
