@@ -247,7 +247,10 @@ function confirmReset(){
 }
 $('t1').onclick=()=>tab(1);
 $('t2').onclick=()=>tab(2);
-$('name').onclick=$('name').onfocus=()=>{$('name').value=''};
+$('name').onclick=$('name').onfocus=()=>{
+ $('name').value='';$('num').textContent='?';$('stage').className='';
+ if(prizes) $('msg').textContent='พร้อมแล้ว พิมพ์ชื่อแล้วกดสุ่ม';
+};
 $('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)draw()};
 $('go').onclick=draw;
 $('retry').onclick=load;
