@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Draw สุ่มรางวัล</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1f;--panel:#10173a;--line:#283266;--ink:#eef1ff;--mute:#98a2d4;--cyan:#35e0ff;--violet:#8b6cff;--gold:#ffc857;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Thai',sans-serif;color:var(--ink);min-height:100vh;padding:24px 16px;
+ background:radial-gradient(circle at 15% 0,#24206b 0,transparent 45%),radial-gradient(circle at 90% 20%,#0a3d62 0,transparent 40%),var(--bg)}
+main{max-width:1040px;margin:auto}
+h1{font:700 clamp(1.6rem,4vw,2.3rem) 'Chakra Petch',sans-serif;display:flex;gap:10px;align-items:center}
+h2{font:600 1.1rem 'IBM Plex Sans Thai',sans-serif;margin-bottom:12px}
+svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1 svg{color:var(--cyan)}
+nav{display:flex;gap:6px;margin:20px 0;border-bottom:1px solid var(--line)}
+button{font:600 1rem 'IBM Plex Sans Thai',sans-serif;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--panel);color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mute)}
+nav button.on{color:var(--ink);border-color:var(--cyan)}
+.grid{display:grid;gap:20px;grid-template-columns:1.15fr 1fr;align-items:start}
+.panel{background:#10173ad9;border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}
+label{display:block;color:var(--mute);margin-bottom:6px}
+input{width:100%;font:500 1.15rem 'IBM Plex Sans Thai',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+input:focus{border-color:var(--cyan);outline:0;box-shadow:0 0 0 3px #35e0ff33}
+#stage{position:relative;width:min(100%,340px);aspect-ratio:1;margin:22px auto;display:grid;place-items:center}
+#ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--cyan),var(--violet),transparent 65%,var(--cyan));
+ -webkit-mask:radial-gradient(closest-side,transparent 90%,#000 91%);mask:radial-gradient(closest-side,transparent 90%,#000 91%);animation:turn 8s linear infinite}
+#core{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(#1b255c,#080d27 70%);box-shadow:0 0 50px #35e0ff40,inset 0 0 40px #8b6cff55}
+#num{position:relative;font:700 clamp(7rem,30vw,11rem)/1 'Chakra Petch',monospace;text-shadow:0 0 30px var(--cyan)}
+.spin #ring{animation-duration:.6s}
+.reel{display:inline-block;position:relative;overflow:hidden;width:.68em;height:1.2em;line-height:1.2em;text-align:center;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.reel span{position:absolute;inset:0;will-change:transform}
+.win #num{color:var(--gold);text-shadow:0 0 40px var(--gold);animation:pop .7s}
+.win #core{box-shadow:0 0 80px #ffc857aa,inset 0 0 40px #ffc85766}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes pop{40%{transform:scale(1.35)}}
+#msg{text-align:center;min-height:1.7em;margin-bottom:14px;color:var(--mute)}
+.primary{width:100%;border:0;color:#050a1c;background:linear-gradient(100deg,var(--cyan),#a993ff);font-size:1.2rem;padding:16px}
+.scroll{max-height:470px;overflow:auto}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{color:var(--mute);font-weight:500;position:sticky;top:0;background:var(--panel)}
+th:last-child,td:last-child{width:38%;text-align:center}
+td:last-child{font:700 1.3rem 'Chakra Petch',monospace}
+td.g{color:var(--gold)}
+.empty{text-align:center;color:var(--mute);padding:28px}
+#tools{max-width:520px;margin:auto;display:grid;gap:14px}
+.check{display:flex;gap:8px;align-items:center}.check input{width:auto}
+.danger{color:#ff8298;border-color:#7c2d4c}
+dialog{margin:auto;width:min(92vw,360px);background:var(--panel);color:var(--ink);border:1px solid var(--violet);border-radius:20px;padding:24px}
+dialog::backdrop{background:#02040fcc;backdrop-filter:blur(5px)}
+.row{display:flex;gap:10px;margin-top:8px}.row button{flex:1}
+#err{color:#ff8298;min-height:1.7em}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}body{padding:16px 12px}.panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7S10 2 7 4s1 3 5 3c4 0 8-1 5-3s-5 3-5 3"/></svg>Lucky Draw</h1>
+<nav>
+ <button id="t1" class="on"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>สุ่มรางวัล</button>
+ <button id="t2"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>รีเซ็ทและสรุปผล</button>
+</nav>
+
+<section id="p1" class="grid">
+ <div class="panel">
+  <label for="name">ชื่อผู้ร่วมสุ่ม</label>
+  <input id="name" placeholder="พิมพ์ชื่อของคุณ" autocomplete="off" maxlength="60">
+  <div id="stage"><div id="ring"></div><div id="core"></div><div id="num" aria-hidden="true">?</div></div>
+  <p id="msg" aria-live="polite">กำลังโหลดข้อมูลรางวัล…</p>
+  <button id="go" class="primary" disabled><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>สุ่มรางวัล</button>
+  <button id="retry" hidden style="width:100%;margin-top:10px">โหลดข้อมูลอีกครั้ง</button>
+ </div>
+ <div class="panel">
+  <h2>ผลการสุ่ม</h2>
+  <div class="scroll"><table><thead><tr><th>ชื่อ</th><th>เลขรางวัล</th></tr></thead><tbody id="rows"></tbody></table></div>
+ </div>
+</section>
+
+<section id="p2" hidden>
+ <div id="tools" class="panel">
+  <h2>สรุปผลเป็นไฟล์ภาพ</h2>
+  <label class="check"><input type="checkbox" id="all">รวมผู้ที่ได้เลข 0 ในภาพด้วย</label>
+  <button id="save" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>บันทึกตารางเป็น PNG</button>
+  <p id="note" aria-live="polite"></p>
+  <h2>เริ่มรอบใหม่</h2>
+  <button id="reset" class="danger"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M6 6l1 15h10l1-15"/></svg>รีเซ็ท</button>
+ </div>
+</section>
+</main>
+
+<dialog id="dlg">
+ <h2>ยืนยันการรีเซ็ท</h2>
+ <label for="pin">ใส่รหัสยืนยัน ผลการสุ่มทั้งหมดจะถูกลบ</label>
+ <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+ <p id="err" aria-live="polite"></p>
+ <div class="row"><button id="cancel">ยกเลิก</button><button id="ok" class="danger">ยืนยันรีเซ็ท</button></div>
+</dialog>
+<canvas id="fx"></canvas>
+
+<script>
+const URL_CSV='https://neogo99-crypto.github.io/thunderfox/reward.csv', KEY='luckydraw-v1';
+const $=id=>document.getElementById(id);
+const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+let prizes=null, results=[], busy=false, audio;
+try{results=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+
+async function load(){
+ $('go').disabled=true; $('retry').hidden=true; $('msg').textContent='กำลังโหลดข้อมูลรางวัล…';
+ try{
+  const r=await fetch(URL_CSV,{cache:'no-store'});
+  if(!r.ok) throw 0;
+  const text=(await r.text()).replace(/^\uFEFF/,'');
+  prizes=new Map();
+  text.split(/\r?\n/).forEach(line=>{
+   const [n,v]=line.split(',').map(x=>(x||'').trim().replace(/^"|"$/g,''));
+   if(n&&/^\d+$/.test(v)) prizes.set(norm(n),v);
+  });
+  $('go').disabled=false; $('msg').textContent='พร้อมแล้ว พิมพ์ชื่อแล้วกดสุ่ม';
+ }catch(e){
+  $('msg').textContent='โหลดไฟล์รางวัลไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';
+  $('retry').hidden=false;
+ }
+}
+
+function render(){
+ const b=$('rows'); b.textContent='';
+ if(!results.length){b.innerHTML='<tr><td colspan="2" class="empty" style="font:400 1rem sans-serif;text-align:center">ยังไม่มีผลการสุ่ม</td></tr>';return}
+ results.forEach(x=>{
+  const tr=b.insertRow(); tr.insertCell().textContent=x.name;
+  const c=tr.insertCell(); c.textContent=x.num; if(+x.num) c.className='g';
+ });
+}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(results))}catch(e){}}
+
+function beep(f,d=.05){
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  const o=audio.createOscillator(), g=audio.createGain();
+  o.frequency.value=f; g.gain.setValueAtTime(.06,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime+d);
+ }catch(e){}
+}
+// วงล้อตัวเลข: เลื่อนต่อเนื่องทุกเฟรม ค่อยๆ ช้าลง และหยุดที่เลขรางวัลพอดี
+function roll(num){
+ const box=$('num'); box.textContent='';
+ const reels=[...num].map((d,i)=>{
+  const el=document.createElement('div'); el.className='reel';
+  const a=document.createElement('span'), b=document.createElement('span');
+  el.append(a,b); box.append(el);
+  return {a,b,end:50+i*10+Number(d),time:5500+i*700};
+ });
+ return new Promise(done=>{
+  let start, last=-1, tick=0;
+  function frame(now){
+   if(start===undefined) start=now;
+   let running=false;
+   reels.forEach((r,i)=>{
+    const t=Math.min((now-start)/r.time,1);
+    const p=r.end*(1-Math.pow(1-t,3));
+    const n=Math.floor(p), f=p-n;
+    r.a.textContent=n%10; r.b.textContent=(n+1)%10;
+    r.a.style.transform='translateY('+(-f*100)+'%)';
+    r.b.style.transform='translateY('+((1-f)*100)+'%)';
+    if(t<1) running=true;
+    if(i===reels.length-1){
+     if(n!==last&&now-tick>60){beep(480+t*320);tick=now;last=n}
+     if(t>.6) $('msg').textContent='ลุ้น…';
+    }
+   });
+   if(running) requestAnimationFrame(frame); else done();
+  }
+  requestAnimationFrame(frame);
+ });
+}
+
+async function draw(){
+ if(busy||!prizes) return;
+ const name=$('name').value.trim().replace(/\s+/g,' ');
+ if(!name){$('msg').textContent='กรุณากรอกชื่อก่อนสุ่ม';return}
+ const old=results.find(x=>norm(x.name)===norm(name));
+ if(old){$('num').textContent=old.num;$('msg').textContent=name+' สุ่มไปแล้ว ได้เลข '+old.num;return}
+ const num=prizes.get(norm(name))||'0';
+ busy=true; ['go','name','t2'].forEach(i=>$(i).disabled=true);
+ $('stage').className='spin'; $('msg').textContent='กำลังสุ่ม…';
+ await roll(num);
+ $('stage').className='';
+ results.push({name,num}); store(); render();
+ if(+num){
+  $('stage').className='win'; $('msg').textContent='ยินดีด้วย '+name+' ได้รางวัลหมายเลข '+num;
+  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.35),i*130)); confetti();
+ }else{$('msg').textContent=name+' ได้เลข 0 ขอบคุณที่ร่วมสนุก';beep(220,.4)}
+ busy=false; ['go','name','t2'].forEach(i=>$(i).disabled=false);
+}
+
+function confetti(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const c=$('fx'), x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+ const p=Array.from({length:160},(_,i)=>({x:c.width/2,y:c.height/2,vx:(Math.random()-.5)*18,vy:-Math.random()*16,c:['#35e0ff','#8b6cff','#ffc857','#ff6fae'][i%4]}));
+ let t=0;
+ (function f(){
+  x.clearRect(0,0,c.width,c.height);
+  p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.vx*=.99;x.fillStyle=q.c;x.fillRect(q.x,q.y,8,12*Math.abs(Math.sin(t/8+q.vx)))});
+  if(++t<150) requestAnimationFrame(f); else x.clearRect(0,0,c.width,c.height);
+ })();
+}
+
+async function savePng(){
+ const list=results.filter(x=>$('all').checked||+x.num);
+ if(!list.length){$('note').textContent='ยังไม่มีรายชื่อสำหรับบันทึก';return}
+ await document.fonts.ready;
+ const W=800,H=210+list.length*56, c=document.createElement('canvas'), x=c.getContext('2d');
+ c.width=W*2;c.height=H*2;x.scale(2,2);
+ x.fillStyle='#070b1f';x.fillRect(0,0,W,H);
+ const text=(s,px,py,size,color,align='left',max)=>{x.font='600 '+size+'px "IBM Plex Sans Thai",sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(s,px,py,max)};
+ text($('all').checked?'สรุปผลการสุ่มรางวัล':'รายชื่อผู้ได้รับรางวัล',W/2,64,32,'#35e0ff','center');
+ text(new Date().toLocaleString('th-TH'),W/2,100,16,'#98a2d4','center');
+ text('ชื่อ',60,156,20,'#98a2d4');text('เลขรางวัล',660,156,20,'#98a2d4','center');
+ list.forEach((r,i)=>{
+  const y=180+i*56;
+  x.fillStyle=i%2?'#0d1330':'#151e4a';x.fillRect(32,y,W-64,52);
+  text(r.name,60,y+34,22,'#eef1ff','left',500);
+  text(r.num,660,y+35,26,+r.num?'#ffc857':'#98a2d4','center');
+ });
+ const a=document.createElement('a');a.download='lucky-draw-result.png';a.href=c.toDataURL('image/png');a.click();
+ $('note').textContent='บันทึกภาพแล้ว '+list.length+' รายชื่อ';
+}
+
+function tab(n){
+ [1,2].forEach(i=>{$('p'+i).hidden=i!==n;$('t'+i).classList.toggle('on',i===n)});
+ $('note').textContent='';
+}
+function confirmReset(){
+ if($('pin').value!=='1234'){$('err').textContent='รหัสไม่ถูกต้อง ลองอีกครั้ง';$('pin').value='';$('pin').focus();return}
+ results=[];store();render();
+ $('name').value='';$('num').textContent='?';$('stage').className='';
+ $('msg').textContent=prizes?'พร้อมแล้ว พิมพ์ชื่อแล้วกดสุ่ม':'';
+ $('dlg').close();tab(1);load();
+}
+$('t1').onclick=()=>tab(1);
+$('t2').onclick=()=>tab(2);
+$('name').onclick=$('name').onfocus=()=>{$('name').value=''};
+$('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)draw()};
+$('go').onclick=draw;
+$('retry').onclick=load;
+$('save').onclick=savePng;
+$('reset').onclick=()=>{$('pin').value='';$('err').textContent='';$('dlg').showModal()};
+$('cancel').onclick=()=>$('dlg').close();
+$('ok').onclick=confirmReset;
+$('pin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();confirmReset()}};
+render();load();
+</script>
+</body>
+</html>
