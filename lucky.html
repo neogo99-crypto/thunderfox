@@ -103,6 +103,11 @@ dialog::backdrop{background:#02040fcc;backdrop-filter:blur(5px)}
  <p id="err" aria-live="polite"></p>
  <div class="row"><button id="cancel">ยกเลิก</button><button id="ok" class="danger">ยืนยันรีเซ็ท</button></div>
 </dialog>
+<dialog id="dup" role="alertdialog">
+ <h2 style="color:var(--gold)">ชื่อซ้ำ</h2>
+ <p id="dupText" style="margin-bottom:18px"></p>
+ <button id="dupOk" class="primary">กรอกชื่อใหม่</button>
+</dialog>
 <canvas id="fx"></canvas>
 
 <script>
@@ -187,7 +192,12 @@ async function draw(){
  const name=$('name').value.trim().replace(/\s+/g,' ');
  if(!name){$('msg').textContent='กรุณากรอกชื่อก่อนสุ่ม';return}
  const old=results.find(x=>norm(x.name)===norm(name));
- if(old){$('num').textContent=old.num;$('msg').textContent=name+' สุ่มไปแล้ว ได้เลข '+old.num;return}
+ if(old){
+  $('name').value='';$('num').textContent='?';$('stage').className='';
+  $('msg').textContent='ชื่อซ้ำ กรุณากรอกชื่อใหม่';
+  $('dupText').textContent='ชื่อ "'+old.name+'" อยู่ในตารางผลการสุ่มแล้ว กรุณากรอกชื่ออื่น';
+  $('dup').showModal();beep(200,.3);return;
+ }
  const num=prizes.get(norm(name))||'0';
  busy=true; ['go','name','t2'].forEach(i=>$(i).disabled=true);
  $('stage').className='spin'; $('msg').textContent='กำลังสุ่ม…';
@@ -251,8 +261,10 @@ $('name').onclick=$('name').onfocus=()=>{
  $('name').value='';$('num').textContent='?';$('stage').className='';
  if(prizes) $('msg').textContent='พร้อมแล้ว พิมพ์ชื่อแล้วกดสุ่ม';
 };
-$('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)draw()};
+$('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();draw()}};
 $('go').onclick=draw;
+$('dupOk').onclick=()=>$('dup').close();
+$('dup').onclose=()=>$('name').focus();
 $('retry').onclick=load;
 $('save').onclick=savePng;
 $('reset').onclick=()=>{$('pin').value='';$('err').textContent='';$('dlg').showModal()};
