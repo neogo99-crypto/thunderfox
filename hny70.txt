@@ -1,0 +1,11 @@
+{
+  "type": "bubble",
+  "size": "giga",
+  "hero": {
+    "type": "image",
+    "url": "https://neogo99-crypto.github.io/thunderfox/HNY70-gpt.png",
+    "size": "full",
+    "aspectRatio": "9:16",
+    "aspectMode": "cover"
+  }
+}
